@@ -1,0 +1,6 @@
+==Dokumentation zum RF24Hub==
+
+[[heartbeat| Heartbeat]] ist als zukünftige Erweiterung geplant.
+
+
+
