@@ -1,2 +1,14 @@
 ==Heartbeat - Ideen zur Umsetzung==
+Das Heartbeat-Node Konzept ist speziell für Nodes gedacht die mit wenig Energie auskommen sollen und wo der Zeitpunkt der Datenlieferung keine primäre Rolle spielt. Z.B. ein Aussenthermometer, der idR. alle 10 Minuten seine Daten zur Zentrale schickt. Sollte hier ein Paket ausfallen ist das unkritisch.
+Nach meinen Erfahrungen ist der Stromverbrauch durch Sendung (tx) ähnlich dessen bei Empfang (rx).
+Derzeit lauscht jeder Node (konfigurationsabhängig) jede Minute für eine Sekunde ob eine Nachricht für ihn vorliegt.
 
+Ein Heartbeat-Node erhält keine eindeutige Adresse im Netzwerk.
+Ein Heartbeat soll möglichst immer den Node 0 erreichen. Dabei sind unterschiedliche Wege möglich.
+ 
+Implementierung:
+* Jeder Node bekommt eine Node-ID (u_int8)- wird Teil der Message
+Grund: Heartbeat von allen Nodes kommt über die gleichen Wege/Kanäle (z.B. 0*5)
+* Jeder Heartbeat bekommt eine eideutige Sequence Nummer (u_int8) - wird Teil der Message
+Initialisierung:
+Um alle möglichen Wege zu testen werden über alle zur Verfügung stehende Wege Heartbeat Pakete geschickt. Die Pakete werden von Node 0 beantwortet. Danach sind die zur Verfügung stehenden Wege sowohl bei Node 0 als auch beim Heartbeatnode bekannt.
