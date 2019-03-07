@@ -1,0 +1,8 @@
+==Softwaremodule des rf24hub==
+
+===db-mariadb.cpp===
+Das DB Modul deckt den gesmaten Datenbank IO ab. Das jeweilige Datenbanksystem wird Teil des Dateinamens.
+Mit diesem Vorgehen kann durch den Wechsel eines Modules das komplette Datenbanksystem ausgewechselt werden. Hier wäre es auch möglich komplett auf eine Datenbank zu verzichten und z.B. auf Flatfiles auszuweichen.
+====Objekt DB====
+Egal auf welche Datenbank dieses Objekt zugreift, es wird immer der abstrakte Objektname "DB" verwendet.
+Eine Übersicht der verwendeteten Methoden und Variablen liefert die Headerdatei.
