@@ -1,0 +1,6 @@
+==Neue Eingabe via telnet (Abfrage Sensor)==
+# Eingabe via "set/setlast sensor <A> <Wert>
+# Daten werden mit "orderno" 0 in den orderBuffer geschrieben
+# Bei "set" hier ende sonst weiter
+# Übernahme der Daten (ggf. Teilmenge) in die orderQueue
+# Zuweisung einer "orderno" für die relevanten Datensätze in orderBuffer und orderQueue
